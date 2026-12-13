@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KasirQ – portfolio slides (1600×1000)</title>
+<!--
+  Source for the portfolio images. Each slide is 1600×1000 and is selected by URL hash:
+    slides.html#architecture | #database | #api | #request | #code
+  Rendered to ../images/*.png by ../render-images.sh
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1120; --panel: #111a2e; --panel-2: #0f172a; --line: #263452; --text: #e5e9f2;
+    --muted: #8b97b0; --indigo: #818cf8; --indigo-strong: #6366f1; --sky: #38bdf8;
+    --amber: #fbbf24; --green: #4ade80; --pink: #f472b6; --red: #f87171;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; background: var(--bg); }
+  body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text); }
+
+  .slide { display: none; position: relative; width: 1600px; height: 1000px; padding: 64px 72px;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(99,102,241,.18), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(56,189,248,.10), transparent 60%),
+      var(--bg); }
+  .slide.is-active { display: block; }
+
+  .kicker { font-size: 18px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo); }
+  h1 { font-size: 56px; font-weight: 800; letter-spacing: -.02em; margin-top: 10px; }
+  .sub { font-size: 22px; color: var(--muted); margin-top: 10px; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 52px; font-size: 20px; color: var(--muted); }
+  .foot b { color: var(--text); font-weight: 600; }
+  .brand { position: absolute; top: 64px; right: 72px; display: flex; align-items: center; gap: 12px;
+    font-weight: 800; font-size: 24px; }
+  .brand i { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--sky), var(--indigo-strong));
+    display: grid; place-items: center; font-style: normal; font-size: 22px; color: #fff; }
+
+  /* ---------- 1 · architecture ---------- */
+  #architecture h1 { font-size: 104px; margin-top: 70px; }
+  #architecture .sub { font-size: 28px; }
+  .node { position: absolute; width: 340px; height: 140px; border-radius: 18px; background: var(--panel);
+    border: 2px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: 0 30px; }
+  .node strong { font-size: 32px; font-weight: 700; }
+  .node span { font-size: 20px; color: var(--muted); margin-top: 8px; }
+  .node.hl { border-color: var(--indigo-strong); box-shadow: 0 0 0 6px rgba(99,102,241,.15), 0 20px 60px rgba(99,102,241,.25); }
+  .node.warm { border-color: rgba(251,191,36,.55); }
+  .node.warm strong { color: var(--amber); }
+  .edge-label { position: absolute; font-size: 19px; color: var(--muted); font-weight: 500; text-align: center; }
+  svg.wires { position: absolute; inset: 0; pointer-events: none; }
+
+  /* ---------- 2 · database ---------- */
+  .tbl { position: absolute; width: 250px; height: 232px; border-radius: 14px; background: var(--panel);
+    border: 2px solid var(--line); overflow: hidden; }
+  .tbl.hl { border-color: var(--indigo-strong); box-shadow: 0 0 0 5px rgba(99,102,241,.15); }
+  .tbl.dash { border-style: dashed; }
+  .tbl h3 { font-size: 20px; font-weight: 700; padding: 11px 16px; background: rgba(255,255,255,.04);
+    border-bottom: 1px solid var(--line); }
+  .tbl.hl h3 { background: rgba(99,102,241,.25); }
+  .tbl ul { list-style: none; padding: 8px 16px; font-family: var(--mono); font-size: 15px; line-height: 27px; }
+  .tbl li { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+  .tbl li em { font-style: normal; color: var(--muted); }
+  .tbl li .k { color: var(--amber); font-size: 12px; font-weight: 600; }
+  .card-label { position: absolute; font-family: var(--mono); font-size: 15px; color: var(--sky); font-weight: 600;
+    background: var(--bg); padding: 0 6px; }
+
+  /* ---------- 3 · api ---------- */
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
+  .group { background: var(--panel); border: 2px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .group + .group { margin-top: 22px; }
+  .group h3 { display: flex; justify-content: space-between; align-items: baseline; font-size: 21px; font-weight: 700; margin-bottom: 14px; }
+  .group h3 small { font-size: 15px; font-weight: 600; color: var(--muted); }
+  .ep { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 16px; line-height: 1; padding: 7px 0; white-space: nowrap; }
+  .m { flex: 0 0 66px; text-align: center; font-size: 13px; font-weight: 700; border-radius: 6px; padding: 5px 0; }
+  .m.get { background: rgba(74,222,128,.15); color: var(--green); }
+  .m.post { background: rgba(129,140,248,.18); color: var(--indigo); }
+  .m.put { background: rgba(251,191,36,.15); color: var(--amber); }
+  .m.patch { background: rgba(244,114,182,.15); color: var(--pink); }
+  .m.delete { background: rgba(248,113,113,.15); color: var(--red); }
+  .pill { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: .04em; border-radius: 999px; padding: 3px 10px; margin-left: 8px;
+    background: rgba(56,189,248,.14); color: var(--sky); vertical-align: middle; }
+
+  /* ---------- 4 · request / response, 5 · code ---------- */
+  .bar { display: flex; align-items: center; gap: 16px; margin-top: 36px; background: var(--panel); border: 2px solid var(--line);
+    border-radius: 14px; padding: 16px 22px; font-family: var(--mono); font-size: 22px; }
+  .bar .m { flex-basis: 84px; font-size: 16px; padding: 7px 0; }
+  .bar .ok { margin-left: auto; color: var(--green); font-weight: 600; }
+  .panes { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 26px; }
+  .pane { background: var(--panel-2); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .pane header { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--line);
+    background: rgba(255,255,255,.03); font-size: 18px; font-weight: 600; }
+  .pane header small { font-family: var(--mono); font-size: 15px; color: var(--muted); font-weight: 500; }
+  .pane pre { font-family: var(--mono); font-variant-ligatures: none; font-size: 16px; line-height: 1.6; padding: 18px 22px; white-space: pre; color: var(--text); }
+  #code .pane pre { font-size: 15px; line-height: 1.6; }
+  .s { color: var(--amber); } .n { color: var(--green); } .k { color: var(--sky); } .kw { color: var(--pink); }
+  .c { color: #64748b; font-style: italic; } .fn { color: var(--indigo); } .hlrow { background: rgba(99,102,241,.16); display: inline-block; width: 100%; }
+  .tag-ok { color: var(--green); } .tag-err { color: var(--red); }
+</style>
+</head>
+<body>
+
+<!-- ======================= 1 · ARCHITECTURE (cover) ======================= -->
+<section class="slide" id="architecture">
+  <div class="kicker">Full-stack project · Angular + NestJS</div>
+  <h1>KasirQ</h1>
+  <p class="sub">Multi-role marketplace &amp; point-of-sale platform for small merchants</p>
+
+  <div class="node" style="left:110px; top:430px;"><strong>Angular 17</strong><span>Frontend · Tailwind · RxJS</span></div>
+  <div class="node hl" style="left:630px; top:430px;"><strong>NestJS API</strong><span>REST · JWT · Swagger</span></div>
+  <div class="node" style="left:1150px; top:430px;"><strong>Database</strong><span>SQLite · PostgreSQL-ready</span></div>
+  <div class="node warm" style="left:630px; top:700px;"><strong>QRIS module</strong><span>Quota · plans · refunds</span></div>
+
+  <div class="edge-label" style="left:450px; top:452px; width:180px;">REST / JSON<br>Bearer JWT</div>
+  <div class="edge-label" style="left:970px; top:466px; width:180px;">Prisma ORM</div>
+  <div class="edge-label" style="left:520px; top:617px; width:150px; text-align:right;">Purchase</div>
+  <div class="edge-label" style="left:870px; top:617px; width:200px; text-align:left; color:#fbbf24;">Approve → quota</div>
+
+  <svg class="wires" viewBox="0 0 1600 1000">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#8b97b0"/></marker>
+      <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#fbbf24"/></marker>
+    </defs>
+    <line x1="456" y1="520" x2="622" y2="520" stroke="#8b97b0" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="976" y1="520" x2="1142" y2="520" stroke="#8b97b0" stroke-width="3" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="745" y1="576" x2="745" y2="692" stroke="#8b97b0" stroke-width="3" marker-end="url(#a)"/>
+    <line x1="855" y1="692" x2="855" y2="578" stroke="#fbbf24" stroke-width="3" marker-end="url(#aw)"/>
+  </svg>
+
+  <p class="foot"><b>JWT + refresh rotation</b> · RBAC (3 roles) · <b>79 endpoints</b> · Swagger docs · CSV export · responsive UI</p>
+</section>
+
+<!-- ======================= 2 · DATABASE ======================= -->
+<section class="slide" id="database">
+  <div class="brand"><i>K</i>KasirQ</div>
+  <div class="kicker">Database schema</div>
+  <h1>Relational data model</h1>
+  <p class="sub">Prisma · 16 models · SQLite in development, PostgreSQL-ready · integer currency (IDR)</p>
+
+  <svg class="wires" viewBox="0 0 1600 1000">
+    <g stroke="#4b5b80" stroke-width="2.5" fill="none">
+      <line x1="315" y1="330" x2="370" y2="330"/>
+      <line x1="620" y1="330" x2="675" y2="330"/>
+      <line x1="925" y1="330" x2="980" y2="330"/>
+      <line x1="190" y1="472" x2="190" y2="620"/>
+      <line x1="495" y1="472" x2="495" y2="620"/>
+      <line x1="800" y1="472" x2="800" y2="620"/>
+      <line x1="700" y1="472" x2="290" y2="620"/>
+      <line x1="905" y1="472" x2="1060" y2="620"/>
+      <line x1="1410" y1="472" x2="1180" y2="620" stroke-dasharray="8 7"/>
+    </g>
+  </svg>
+
+  <!-- row A -->
+  <div class="tbl" style="left:65px; top:240px;"><h3>OrderItem</h3><ul>
+    <li>id <span class="k">PK</span></li><li>orderId <span class="k">FK</span></li><li>productId <span class="k">FK</span></li>
+    <li>nameSnapshot <em>str</em></li><li>priceSnapshot <em>int</em></li><li>quantity <em>int</em></li></ul></div>
+  <div class="tbl" style="left:370px; top:240px;"><h3>Product</h3><ul>
+    <li>id <span class="k">PK</span></li><li>merchantId <span class="k">FK</span></li><li>sku <span class="k">UQ/merchant</span></li>
+    <li>basePrice <em>int?</em></li><li>price <em>int</em></li><li>stock <em>int</em></li></ul></div>
+  <div class="tbl hl" style="left:675px; top:240px;"><h3>User</h3><ul>
+    <li>id <span class="k">PK</span></li><li>email <span class="k">UQ</span></li><li>passwordHash <em>bcrypt</em></li>
+    <li>role <em>enum</em></li><li>shopName <em>str?</em></li><li>active <em>bool</em></li></ul></div>
+  <div class="tbl" style="left:980px; top:240px;"><h3>MerchantQris</h3><ul>
+    <li>merchantId <span class="k">PK·FK</span></li><li>enabled <em>bool</em></li><li>remainingTx <em>int</em></li>
+    <li>superAdminActive <em>bool</em></li><li>unlimitedUntil <em>date?</em></li><li>qrisImage <em>str?</em></li></ul></div>
+  <div class="tbl" style="left:1285px; top:240px;"><h3>QrisPackage</h3><ul>
+    <li>id <span class="k">PK</span></li><li>label <em>str</em></li><li>type <em>tx|unlimited</em></li>
+    <li>transactionLimit <em>int</em></li><li>validityPeriod <em>str?</em></li><li>price <em>int</em></li></ul></div>
+
+  <!-- row B -->
+  <div class="tbl" style="left:65px; top:620px;"><h3>Order</h3><ul>
+    <li>id <span class="k">PK</span></li><li>orderNo <span class="k">UQ</span></li><li>userId <span class="k">FK</span></li>
+    <li>total <em>int</em></li><li>paymentMethod <em>cod|qris</em></li><li>couponCode <em>str?</em></li></ul></div>
+  <div class="tbl" style="left:370px; top:620px;"><h3>StockOpnameRecord</h3><ul>
+    <li>id <span class="k">PK</span></li><li>productId <span class="k">FK</span></li><li>beforeStock <em>int</em></li>
+    <li>actualStock <em>int</em></li><li>difference <em>int</em></li><li>unitBasePrice <em>int</em></li></ul></div>
+  <div class="tbl" style="left:675px; top:620px;"><h3>Cart · CartItem</h3><ul>
+    <li>cart.userId <span class="k">UQ·FK</span></li><li>(cartId, productId) <span class="k">PK</span></li>
+    <li>quantity <em>int</em></li><li>unitPriceSnapshot <em>int</em></li><li>updatedAt <em>date</em></li></ul></div>
+  <div class="tbl" style="left:980px; top:620px;"><h3>QrisPurchase</h3><ul>
+    <li>id <span class="k">PK</span></li><li>merchantId <span class="k">FK</span></li><li>packageId <em>snapshot</em></li>
+    <li>type <em>purchase|gift</em></li><li>status <em>pending|…</em></li><li>periodEnd <em>date?</em></li></ul></div>
+  <div class="tbl dash" style="left:1285px; top:620px;"><h3>Coupon</h3><ul>
+    <li>id <span class="k">PK</span></li><li>code <span class="k">UQ</span></li><li>discountPercent <em>int</em></li>
+    <li>usageLimit <em>int</em></li><li>usedCount <em>int</em></li><li>startDate/endDate</li></ul></div>
+
+  <span class="card-label" style="left:326px; top:305px;">N:1</span>
+  <span class="card-label" style="left:631px; top:305px;">N:1</span>
+  <span class="card-label" style="left:936px; top:305px;">1:1</span>
+  <span class="card-label" style="left:200px; top:534px;">N:1</span>
+  <span class="card-label" style="left:505px; top:578px;">1:N</span>
+  <span class="card-label" style="left:810px; top:534px;">1:1</span>
+  <span class="card-label" style="left:566px; top:497px;">1:N</span>
+  <span class="card-label" style="left:990px; top:534px;">1:N</span>
+
+  <p class="foot">+ RefreshToken · MerchantTheme · QrisRefundRequest · QrisSettings · AdminQrisConfig — <b>price &amp; name snapshots</b> keep order history immutable</p>
+</section>
+
+<!-- ======================= 3 · API ======================= -->
+<section class="slide" id="api">
+  <div class="brand"><i>K</i>KasirQ</div>
+  <div class="kicker">REST API · /api/v1</div>
+  <h1>79 endpoints across 12 modules</h1>
+  <p class="sub">NestJS controllers · global JWT + role guards · documented with Swagger / OpenAPI 3</p>
+
+  <div class="cols">
+    <div>
+      <div class="group"><h3>Auth <small>4 · public + JWT</small></h3>
+        <div class="ep"><span class="m post">POST</span>/auth/login</div>
+        <div class="ep"><span class="m post">POST</span>/auth/refresh</div>
+        <div class="ep"><span class="m post">POST</span>/auth/logout</div>
+        <div class="ep"><span class="m get">GET</span>/auth/me</div>
+      </div>
+      <div class="group"><h3>Catalog &amp; cart <small>12 · customer</small></h3>
+        <div class="ep"><span class="m get">GET</span>/catalog/products</div>
+        <div class="ep"><span class="m post">POST</span>/catalog/products/{id}/buy-now</div>
+        <div class="ep"><span class="m post">POST</span>/cart/items</div>
+        <div class="ep"><span class="m patch">PATCH</span>/cart/items/{productId}</div>
+        <div class="ep"><span class="m post">POST</span>/checkout</div>
+        <div class="ep"><span class="m get">GET</span>/orders/me</div>
+      </div>
+    </div>
+    <div>
+      <div class="group"><h3>Merchant <small>merchant role</small></h3>
+        <div class="ep"><span class="m get">GET</span>/merchant/products</div>
+        <div class="ep"><span class="m post">POST</span>/merchant/products</div>
+        <div class="ep"><span class="m put">PUT</span>/merchant/products/{id}</div>
+        <div class="ep"><span class="m delete">DELETE</span>/merchant/products/{id}</div>
+        <div class="ep"><span class="m post">POST</span>/merchant/stock-opname</div>
+        <div class="ep"><span class="m get">GET</span>/merchant/analytics/summary</div>
+        <div class="ep"><span class="m get">GET</span>/merchant/analytics/top-products</div>
+        <div class="ep"><span class="m get">GET</span>/merchant/reports/orders/export<span class="pill">CSV</span></div>
+        <div class="ep"><span class="m put">PUT</span>/merchant/theme/preset</div>
+        <div class="ep"><span class="m post">POST</span>/merchant/qris/purchases</div>
+        <div class="ep"><span class="m patch">PATCH</span>/merchant/orders/{id}/qris-status</div>
+      </div>
+    </div>
+    <div>
+      <div class="group"><h3>Super admin <small>super-admin role</small></h3>
+        <div class="ep"><span class="m get">GET</span>/admin/users</div>
+        <div class="ep"><span class="m post">POST</span>/admin/users</div>
+        <div class="ep"><span class="m post">POST</span>/admin/coupons</div>
+        <div class="ep"><span class="m post">POST</span>/admin/qris/packages</div>
+        <div class="ep"><span class="m post">POST</span>/admin/qris/purchases/{id}/approve</div>
+        <div class="ep"><span class="m post">POST</span>/admin/qris/merchants/{id}/gift-quota</div>
+        <div class="ep"><span class="m post">POST</span>/admin/qris/refund-requests/{id}/approve</div>
+        <div class="ep"><span class="m put">PUT</span>/admin/qris/settings</div>
+      </div>
+      <div class="group"><h3>Cross-cutting</h3>
+        <div class="ep" style="font-family:Inter; font-size:17px; color:var(--muted);">@Public() opt-out · @Roles(…) · ownership checks</div>
+        <div class="ep" style="font-family:Inter; font-size:17px; color:var(--muted);">ValidationPipe (whitelist) · uniform envelope</div>
+      </div>
+    </div>
+  </div>
+  <p class="foot"><b>Swagger UI</b> at /docs · OpenAPI 3 spec exported to openapi.json · 7 public + 72 authenticated routes</p>
+</section>
+
+<!-- ======================= 4 · REQUEST / RESPONSE ======================= -->
+<section class="slide" id="request">
+  <div class="brand"><i>K</i>KasirQ</div>
+  <div class="kicker">Request &amp; response</div>
+  <h1>Consistent JSON envelopes</h1>
+
+  <div class="bar"><span class="m get">GET</span>/api/v1/catalog/products?pageSize=1<span class="ok">200 OK</span></div>
+
+  <div class="panes">
+    <div class="pane">
+      <header><span class="tag-ok">● Success envelope</span><small>ResponseInterceptor</small></header>
+<pre class="json">{
+  "success": true,
+  "message": "OK",
+  "data": {
+    "items": [{
+      "id": "b6ed6bdc…",
+      "sku": "IDF-MGR-001",
+      "name": "Kecap Bango",
+      "category": "Kecap",
+      "price": 4000,
+      "stock": 1,
+      "merchantName": "Warung Nayya"
+    }]
+  },
+  "meta": {
+    "requestId": "b9c905cf-3486-…",
+    "page": 1, "pageSize": 1,
+    "totalItems": 5, "totalPages": 5
+  }
+}</pre>
+    </div>
+    <div class="pane">
+      <header><span class="tag-err">● POST /auth/login → 422</span><small>HttpExceptionFilter</small></header>
+<pre class="json">{
+  "success": false,
+  "message": "Validasi gagal",
+  "errors": [
+    {
+      "field": "email",
+      "code": "ISEMAIL",
+      "detail": "email harus berupa alamat email yang valid"
+    },
+    {
+      "field": "password",
+      "code": "MINLENGTH",
+      "detail": "password harus memiliki panjang minimal 6 karakter"
+    }
+  ],
+  "meta": {
+    "requestId": "355106b6-…",
+    "timestamp": "2026-12-13T08:39:08.667Z"
+  }
+}</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5 · CODE ======================= -->
+<section class="slide" id="code">
+  <div class="brand"><i>K</i>KasirQ</div>
+  <div class="kicker">Code sample · TypeScript end to end</div>
+  <h1>Safe under concurrency, typed everywhere</h1>
+
+  <div class="panes" style="margin-top:36px;">
+    <div class="pane">
+      <header><span>Backend · oversell-proof checkout</span><small>cart.service.ts</small></header>
+<pre class="ts">const order = await this.prisma.$transaction(async (tx) => {
+  for (const item of items) {
+    // atomic: only decrements if enough stock is left
+    const updated = await tx.product.updateMany({
+      where: { id: item.productId, stock: { gte: item.quantity } },
+      data: { stock: { decrement: item.quantity } },
+    });
+    if (updated.count === 0) {
+      throw new ConflictAppException(
+        'Stok berubah saat checkout, …',
+        'stock_conflict',
+      );
+    }
+  }
+  // same pattern guards QRIS quota and coupon usage
+  …
+});</pre>
+    </div>
+    <div class="pane">
+      <header><span>Frontend · 401 → refresh → retry</span><small>auth.interceptor.ts</small></header>
+<pre class="ts">export const authInterceptor: HttpInterceptorFn = (req, next) => {
+  const auth = inject(AuthService);
+  …
+  return next(authorizedReq).pipe(
+    catchError((error: unknown) => {
+      const isUnauthorized =
+        error instanceof HttpErrorResponse && error.status === 401;
+      if (!isUnauthorized || !isApiRequest || isAuthEndpoint) {
+        return throwError(() => error);
+      }
+      // one shared refresh, then retry with the new token
+      return auth.refreshAccessToken().pipe(
+        switchMap((newToken) => {
+          if (!newToken) {
+            void router.navigateByUrl('/login');
+            return throwError(() => error);
+          }
+          return next(req.clone({
+            setHeaders: { Authorization: `Bearer ${newToken}` },
+          }));
+        }),
+      );
+    }),
+  );
+};</pre>
+    </div>
+  </div>
+  <p class="foot"><b>TypeScript strict</b> on both sides · Prisma-generated types · typed DTOs, guards &amp; decorators · RxJS operators</p>
+</section>
+
+<script>
+  // Show the slide named in the URL hash (default: first).
+  const id = location.hash.slice(1) || 'architecture';
+  (document.getElementById(id) || document.querySelector('.slide')).classList.add('is-active');
+
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  // Tiny JSON highlighter.
+  document.querySelectorAll('pre.json').forEach((pre) => {
+    pre.innerHTML = esc(pre.textContent)
+      .replace(/("[^"]*")(\s*:)/g, '<span class="k">$1</span>$2')
+      .replace(/(:\s*)("[^"]*")/g, '$1<span class="s">$2</span>')
+      .replace(/(:\s*)(-?\d+(?:\.\d+)?|true|false|null)/g, '$1<span class="n">$2</span>');
+  });
+
+  // Tiny TS highlighter (comments, strings, keywords, calls) using placeholder tokens.
+  document.querySelectorAll('pre.ts').forEach((pre) => {
+    const saved = [];
+    const keep = (cls) => (m) => { saved.push(`<span class="${cls}">${m}</span>`); return `\u0000P${saved.length - 1}\u0000`; };
+    let src = esc(pre.textContent)
+      .replace(/\/\/.*$/gm, keep('c'))
+      .replace(/'[^'\n]*'|`[^`\n]*`/g, keep('s'));
+    src = src
+      .replace(/\b(const|await|async|for|of|if|throw|new|return|export|instanceof|void)\b/g, '<span class="kw">$1</span>')
+      .replace(/\b(\d+)\b/g, '<span class="n">$1</span>')
+      .replace(/\b([A-Za-z_$][\w$]*)(?=\()/g, '<span class="fn">$1</span>');
+    pre.innerHTML = src.replace(/\u0000P(\d+)\u0000/g, (_, i) => saved[+i]);
+  });
+</script>
+</body>
+</html>
